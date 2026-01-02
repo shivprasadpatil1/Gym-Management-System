@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Enrollments - Athatlix Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+    <style>
+        .enrollment-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .enrollment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .status-badge {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+        }
+        
+        .class-image {
+            height: 160px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .instructor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .schedule-item {
+            border-left: 3px solid #0d6efd;
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .upcoming-class {
+            border-left: 3px solid #198754;
+        }
+        
+        .completed-class {
+            border-left: 3px solid #6c757d;
+        }
+        
+        .cancelled-class {
+            border-left: 3px solid #dc3545;
+        }
+        
+        .filter-buttons .btn {
+            border-radius: 20px;
+            margin: 0 5px 5px 0;
+        }
+        
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .enrollment-stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dumbbell me-2"></i>
+               Athatlix Gym - Member Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    Welcome, <span id="userName">Member</span>!
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="gymApp.logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cancel Enrollment Modal -->
+    <div class="modal fade" id="cancelEnrollmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cancel Enrollment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to cancel your enrollment in <strong id="cancelClassName"></strong>?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Cancellations within 24 hours of class start time may be subject to fees.
+                    </div>
+                    <div id="cancelPolicyDetails">
+                        <small class="text-muted">
+                            <strong>Cancellation Policy:</strong> Free cancellation up to 24 hours before class. 
+                            Late cancellations will be charged 50% of class fee.
+                        </small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep Enrollment</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmCancelEnrollment()">Cancel Enrollment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Class Details Modal -->
+    <div class="modal fade" id="classDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="classDetailsTitle">Class Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="detailClassImage" src="" alt="Class Image" class="img-fluid rounded mb-3">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="detailClassName"></h4>
+                            <p id="detailClassDescription" class="text-muted"></p>
+                            
+                            <div class="mb-3">
+                                <strong>Instructor:</strong>
+                                <div class="d-flex align-items-center mt-1">
+                                    <img id="detailInstructorAvatar" src="//blog.nasm.org/hubfs/what-is-resistance-training.jpg"  alt="Instructor" class="instructor-avatar me-2">
+                                    <span id="detailInstructorName"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Duration:</strong>
+                                    <p id="detailDuration" class="mb-0"></p>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Difficulty:</strong>
+                                    <p id="detailDifficulty" class="mb-0"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Schedule:</strong>
+                                <p id="detailSchedule" class="mb-0"></p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Location:</strong>
+                                <p id="detailLocation" class="mb-0"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Upcoming Sessions</h5>
+                        <div id="upcomingSessionsList">
+                            <!-- Sessions will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="openRescheduleModal()">Reschedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Member Dashboard</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="member-dashboard.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-home me-2"></i>Overview
+                        </a>
+                        <a href="my-enrollments.html" class="list-group-item list-group-item-action active">
+                            <i class="fas fa-dumbbell me-2"></i>My Classes
+                        </a>
+                        <a href="my-payments.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-credit-card me-2"></i>Payments
+                        </a>
+                        <a href="schedule-member.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-calendar-alt me-2"></i>Schedule
+                        </a>
+                        <a href="../auth/login.html" class="list-group-item list-group-item-action text-danger" onclick="gymApp.logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enrollment Stats -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>My Enrollment Stats</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="enrollment-stats text-center mb-3">
+                            <div class="display-6 fw-bold" id="totalEnrollments">0</div>
+                            <small>Total Enrollments</small>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <div class="text-primary fw-bold" id="activeEnrollments">0</div>
+                                <small class="text-muted">Active</small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="text-success fw-bold" id="completedEnrollments">0</div>
+                                <small class="text-muted">Completed</small>
+                            </div>
+                        </div>
+                        <div class="progress mb-2">
+                            <div id="attendanceProgress" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">Attendance Rate: <span id="attendanceRate">0%</span></small>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="schedule-member.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-search me-2 text-primary"></i>Find New Classes
+                        </a>
+                        <a href="my-payments.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-credit-card me-2 text-warning"></i>Payment History
+                        </a>
+                        <a href="member-dashboard.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-chart-line me-2 text-success"></i>View Progress
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0"><i class="fas fa-dumbbell me-2"></i>My Class Enrollments</h4>
+                        <a href="schedule-member.html" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus me-1"></i>Enroll in New Class
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filter Buttons -->
+                        <div class="filter-buttons mb-4">
+                            <button class="btn btn-outline-primary active" onclick="filterEnrollments('all')">
+                                All Enrollments
+                            </button>
+                            <button class="btn btn-outline-success" onclick="filterEnrollments('active')">
+                                Active
+                            </button>
+                            <button class="btn btn-outline-warning" onclick="filterEnrollments('upcoming')">
+                                Upcoming
+                            </button>
+                            <button class="btn btn-outline-info" onclick="filterEnrollments('completed')">
+                                Completed
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="filterEnrollments('cancelled')">
+                                Cancelled
+                            </button>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="enrollmentsLoading" class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading your enrollments...</p>
+                        </div>
+
+                        <!-- Enrollments Grid -->
+                        <div id="enrollmentsContainer" class="row d-none">
+                            <!-- Enrollments will be loaded here -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyEnrollments" class="empty-state d-none">
+                            <i class="fas fa-dumbbell fa-4x text-muted mb-3"></i>
+                            <h4>No Enrollments Found</h4>
+                            <p class="text-muted mb-4">You haven't enrolled in any classes yet.</p>
+                            <a href="schedule-member.html" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Browse Classes
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Schedule -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Upcoming Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="upcomingScheduleList">
+                            <!-- Upcoming schedule will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/my-enrollments.js"></script>
+</body>
+</html>

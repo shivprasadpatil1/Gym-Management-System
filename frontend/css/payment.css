@@ -1,0 +1,321 @@
+/* Payment Specific Styles */
+
+/* Progress Steps */
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e9ecef;
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border: 3px solid white;
+}
+
+.step.active .step-number {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.step.completed .step-number {
+    background: #10b981;
+    color: white;
+    border-color: #10b981;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6c757d;
+}
+
+.step.active .step-label {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.step.completed .step-label {
+    color: #10b981;
+}
+
+/* Payment Tabs */
+.nav-pills .nav-link {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #6c757d;
+}
+
+.nav-pills .nav-link.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background: #f8f9fa;
+    border-color: #3b82f6;
+    color: #3b82f6;
+}
+
+/* Payment Forms */
+.payment-form .form-control {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.payment-form .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Card Icons */
+.input-group-text .fab {
+    font-size: 1.25rem;
+}
+
+/* QR Code Placeholder */
+.qr-code-placeholder {
+    border: 2px dashed #dee2e6;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Wallet Options */
+.wallet-options .form-check-label {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.wallet-options .form-check-input:checked + .form-check-label {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.wallet-options .form-check-label:hover {
+    border-color: #3b82f6;
+}
+
+/* Order Summary */
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-total {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #3b82f6;
+}
+
+/* Security Badges */
+.security-badges i {
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.security-badges i:hover {
+    opacity: 1;
+}
+
+/* Payment Modals */
+.modal-success .modal-content {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.success-checkmark {
+    animation: bounceIn 0.6s ease;
+}
+
+.failed-cross {
+    animation: shake 0.6s ease;
+}
+
+/* Animations */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Receipt Styles */
+.receipt-details {
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.receipt-details .row {
+    margin-bottom: 0.5rem;
+}
+
+.receipt-details .row:last-child {
+    margin-bottom: 0;
+}
+
+/* Loading States */
+.payment-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .progress-steps {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .progress-steps::before {
+        display: none;
+    }
+
+    .step {
+        flex-direction: row;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+
+    .step-number {
+        margin-right: 1rem;
+        margin-bottom: 0;
+    }
+
+    .nav-pills .nav-link {
+        flex: 1;
+        text-align: center;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .security-badges .col-4 {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Print Styles for Receipt */
+@media print {
+    .navbar,
+    .progress-steps,
+    .payment-tabs,
+    .security-badges,
+    .support-info {
+        display: none !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .order-summary {
+        break-inside: avoid;
+    }
+}
+
+/* Payment Method Icons */
+.payment-method-icon {
+    width: 40px;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+/* Amount Highlight */
+.amount-highlight {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #3b82f6;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Secure Badge */
+.secure-badge {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}

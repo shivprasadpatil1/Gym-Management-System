@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro Gym | Trainers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --secondary: #333;
+            --accent: #00a8ff;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .page-hero {
+            background:#6e30a18f;
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e04444;
+            border-color: #e04444;
+        }
+        
+        footer {
+            background-color: var(--dark);
+        }
+        
+        .social-links a {
+            color: white;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .trainer-img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .specialty {
+            color: var(--primary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dumbbell me-2"></i>
+                FitPro Gym
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gym-info.html">Gym Info</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="classes.html">Classes</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i> Account
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Our Trainers</h1>
+            <p class="lead">Meet our team of certified fitness professionals</p>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col text-center">
+                    <h2 class="section-title">Expert Training Team</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top trainer-img" alt="Alex Johnson">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Alex Johnson</h5>
+                            <p class="card-text specialty">Strength & Conditioning Specialist</p>
+                            <p class="card-text">With over 10 years of experience, Alex specializes in strength training and athletic performance enhancement.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top trainer-img" alt="Sarah Miller">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Sarah Miller</h5>
+                            <p class="card-text specialty">Yoga & Pilates Instructor</p>
+                            <p class="card-text">Sarah brings 8 years of expertise in mind-body practices, helping clients improve flexibility and reduce stress.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1220&q=80" 
+                             class="card-img-top trainer-img" alt="Marcus Lee">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Marcus Lee</h5>
+                            <p class="card-text specialty">HIIT & Functional Training</p>
+                            <p class="card-text">Marcus specializes in high-intensity interval training and functional movements for maximum results in minimal time.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top trainer-img" alt="Jessica Wong">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Jessica Wong</h5>
+                            <p class="card-text specialty">Nutrition & Weight Management</p>
+                            <p class="card-text">Jessica combines her nutrition expertise with fitness training to help clients achieve sustainable weight loss goals.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top trainer-img" alt="David Chen">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">David Chen</h5>
+                            <p class="card-text specialty">Senior Fitness & Rehabilitation</p>
+                            <p class="card-text">David specializes in working with older adults and those recovering from injuries, focusing on mobility and strength.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f0b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top trainer-img" alt="Emily Rodriguez">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Emily Rodriguez</h5>
+                            <p class="card-text specialty">Dance Fitness & Cardio</p>
+                            <p class="card-text">Emily brings energy and fun to her dance-based cardio classes, making workouts enjoyable for all fitness levels.</p>
+                            <div class="social-links mt-3">
+                                <a href="#" class="me-2"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-6 fw-bold mb-4">Ready to Work with Our Expert Trainers?</h2>
+                    <p class="lead mb-4">
+                        Book a session with one of our certified trainers and take your fitness to the next level.
+                    </p>
+                    <a href="pages/auth/register.html" class="btn btn-primary btn-lg px-5">
+                        <i class="fas fa-arrow-right me-2"></i>Book a Session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 FitPro Gym. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro Gym | Classes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --secondary: #333;
+            --accent: #00a8ff;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .page-hero {
+            background: #6e30a18f;
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e04444;
+            border-color: #e04444;
+        }
+        
+        footer {
+            background-color: var(--dark);
+        }
+        
+        .social-links a {
+            color: white;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .class-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .class-schedule {
+            overflow-x: auto;
+        }
+        
+        .schedule-table {
+            min-width: 800px;
+        }
+        
+        .schedule-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .badge-primary {
+            background-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-dumbbell me-2"></i>
+                FitPro Gym
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gym-info.html">Gym Info</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="trainers.html">Trainers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="classes.html">Classes</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i> Account
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="register.html">Register</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Fitness Classes</h1>
+            <p class="lead">Find the perfect class for your fitness goals</p>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col text-center">
+                    <h2 class="section-title">Our Class Offerings</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1549060279-7e168fce7090?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="Yoga Class">
+                        <div class="card-body">
+                            <h5 class="card-title">Yoga</h5>
+                            <span class="badge bg-primary mb-2">All Levels</span>
+                            <p class="card-text">Improve flexibility, balance, and mental clarity with our yoga classes suitable for all experience levels.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>60 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Sarah Miller</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="HIIT Class">
+                        <div class="card-body">
+                            <h5 class="card-title">HIIT</h5>
+                            <span class="badge bg-warning mb-2">Advanced</span>
+                            <p class="card-text">High-intensity interval training to maximize calorie burn and improve cardiovascular fitness in short, intense sessions.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>45 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Marcus Lee</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f0b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="Zumba Class">
+                        <div class="card-body">
+                            <h5 class="card-title">Zumba</h5>
+                            <span class="badge bg-primary mb-2">All Levels</span>
+                            <p class="card-text">Dance your way to fitness with this fun, high-energy class combining Latin rhythms with cardiovascular exercise.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>60 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Emily Rodriguez</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="Pilates Class">
+                        <div class="card-body">
+                            <h5 class="card-title">Pilates</h5>
+                            <span class="badge bg-success mb-2">Intermediate</span>
+                            <p class="card-text">Strengthen your core, improve posture, and increase flexibility with our Pilates mat and reformer classes.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>55 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Sarah Miller</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="Spin Class">
+                        <div class="card-body">
+                            <h5 class="card-title">Indoor Cycling</h5>
+                            <span class="badge bg-warning mb-2">Advanced</span>
+                            <p class="card-text">High-energy cycling classes with motivating music and challenging intervals to boost endurance and burn calories.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>45 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Alex Johnson</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" 
+                             class="card-img-top class-img" alt="Strength Training Class">
+                        <div class="card-body">
+                            <h5 class="card-title">Strength Training</h5>
+                            <span class="badge bg-success mb-2">Intermediate</span>
+                            <p class="card-text">Build lean muscle and increase strength using free weights, resistance bands, and bodyweight exercises.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted"><i class="fas fa-clock me-1"></i>50 mins</small>
+                                <small class="text-muted"><i class="fas fa-user me-1"></i>Jessica Wong</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col text-center">
+                    <h2 class="section-title">Weekly Class Schedule</h2>
+                </div>
+            </div>
+            
+            <div class="class-schedule">
+                <table class="table table-bordered schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Saturday</th>
+                            <th>Sunday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">6:00 AM</td>
+                            <td>Yoga</td>
+                            <td>HIIT</td>
+                            <td>Pilates</td>
+                            <td>Strength</td>
+                            <td>Cycling</td>
+                            <td>Yoga</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">8:00 AM</td>
+                            <td>Pilates</td>
+                            <td>Strength</td>
+                            <td>Yoga</td>
+                            <td>HIIT</td>
+                            <td>Zumba</td>
+                            <td>HIIT</td>
+                            <td>Yoga</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">12:00 PM</td>
+                            <td>HIIT</td>
+                            <td>Yoga</td>
+                            <td>Strength</td>
+                            <td>Pilates</td>
+                            <td>Cycling</td>
+                            <td>Zumba</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">5:00 PM</td>
+                            <td>Strength</td>
+                            <td>Cycling</td>
+                            <td>Zumba</td>
+                            <td>HIIT</td>
+                            <td>Yoga</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">7:00 PM</td>
+                            <td>Zumba</td>
+                            <td>Pilates</td>
+                            <td>Cycling</td>
+                            <td>Strength</td>
+                            <td>HIIT</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col text-center">
+                    <p class="text-muted">All classes are 45-60 minutes long. Please arrive 10 minutes early to set up.</p>
+                    <a href="pages/auth/register.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-calendar-plus me-2"></i>Book a Class
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 FitPro Gym. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

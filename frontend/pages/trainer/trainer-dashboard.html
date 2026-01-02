@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainer Dashboard - FitPro Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+    <style>
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .stat-card {
+            transition: transform 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .progress-thin {
+            height: 6px;
+        }
+        .btn-view-toggle.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .plan-type-badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+        }
+        .recent-plan-item {
+            border-left: 4px solid #198754;
+            transition: all 0.3s ease;
+        }
+        .recent-plan-item:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dumbbell me-2"></i>
+                FitPro Gym - Trainer Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    Welcome, <span id="userName">Trainer</span>!
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="gymApp.logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Create Diet Plan Modal -->
+    <div class="modal fade" id="createDietPlanModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-utensils me-2"></i>Create New Diet Plan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="dietPlanForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="planName" class="form-label">Plan Name *</label>
+                                    <input type="text" class="form-control" id="planName" required placeholder="e.g., Weight Loss Starter">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="planType" class="form-label">Plan Type *</label>
+                                    <select class="form-select" id="planType" required>
+                                        <option value="">Select Type</option>
+                                        <option value="weight-loss">Weight Loss</option>
+                                        <option value="muscle-gain">Muscle Gain</option>
+                                        <option value="maintenance">Maintenance</option>
+                                        <option value="keto">Keto</option>
+                                        <option value="vegan">Vegan</option>
+                                        <option value="athletic">Athletic Performance</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="planDescription" class="form-label">Description *</label>
+                            <textarea class="form-control" id="planDescription" rows="3" required placeholder="Describe the diet plan goals and approach"></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="targetCalories" class="form-label">Target Calories (per day)</label>
+                                    <input type="number" class="form-control" id="targetCalories" min="800" max="5000" value="2000">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="proteinTarget" class="form-label">Protein (g/day)</label>
+                                    <input type="number" class="form-control" id="proteinTarget" min="20" max="300" value="120">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="duration" class="form-label">Duration (weeks)</label>
+                                    <input type="number" class="form-control" id="duration" min="1" max="52" value="4">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Macronutrient Distribution</label>
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="carbsPercent" min="0" max="100" value="40">
+                                        <span class="input-group-text">% Carbs</span>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="proteinPercent" min="0" max="100" value="30">
+                                        <span class="input-group-text">% Protein</span>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="fatsPercent" min="0" max="100" value="30">
+                                        <span class="input-group-text">% Fats</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-text text-danger" id="macroError" style="display: none;">
+                                Macronutrient percentages must total 100%
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="mealPlan" class="form-label">Sample Meal Plan</label>
+                            <textarea class="form-control" id="mealPlan" rows="4" placeholder="Breakfast: ...&#10;Lunch: ...&#10;Dinner: ...&#10;Snacks: ..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="includeShoppingList">
+                            <label class="form-check-label" for="includeShoppingList">Include shopping list template</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="saveDietPlan()">
+                        <i class="fas fa-save me-1"></i>Save Diet Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Plan Modal -->
+    <div class="modal fade" id="addNewPlanModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add New Plan Template</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">Select a template to create a new diet plan:</p>
+                    
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action" onclick="selectTemplate('weight-loss')">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Weight Loss Template</h6>
+                                <span class="badge bg-success plan-type-badge">Calorie Deficit</span>
+                            </div>
+                            <p class="mb-1 small">Low-calorie plan focused on fat loss</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="selectTemplate('muscle-gain')">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Muscle Gain Template</h6>
+                                <span class="badge bg-primary plan-type-badge">High Protein</span>
+                            </div>
+                            <p class="mb-1 small">High-protein plan for muscle building</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="selectTemplate('keto')">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Keto Diet Template</h6>
+                                <span class="badge bg-info plan-type-badge">Low Carb</span>
+                            </div>
+                            <p class="mb-1 small">Low-carb, high-fat ketogenic diet</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="selectTemplate('vegan')">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Vegan Diet Template</h6>
+                                <span class="badge bg-success plan-type-badge">Plant-based</span>
+                            </div>
+                            <p class="mb-1 small">Plant-based nutrition plan</p>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="selectTemplate('athletic')">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Athletic Performance</h6>
+                                <span class="badge bg-warning plan-type-badge">High Energy</span>
+                            </div>
+                            <p class="mb-1 small">Optimized for athletic performance</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Trainer Dashboard</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="trainer-dashboard.html" class="list-group-item list-group-item-action active">
+                            <i class="fas fa-home me-2"></i>Overview
+                        </a>
+                        <a href="schedule-trainer.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-clock me-2"></i>My Schedule
+                        </a>
+                        <a href="my-classes.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-users me-2"></i>My Classes
+                        </a>
+                        <a href="../auth/login.html" class="list-group-item list-group-item-action text-danger" onclick="gymApp.logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action" onclick="openCreateDietPlanModal()">
+                            <i class="fas fa-utensils me-2 text-success"></i>Create Diet Plan
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="openAddNewPlanModal()">
+                            <i class="fas fa-plus-circle me-2 text-info"></i>Add New Plan
+                        </a>
+                        <a href="my-classes.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-users me-2 text-warning"></i>Manage Classes
+                        </a>
+                        <a href="schedule-trainer.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-clock me-2 text-primary"></i>View Schedule
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Templates -->
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h6 class="mb-0"><i class="fas fa-rocket me-2"></i>Quick Templates</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action" onclick="quickCreateWeightLossPlan()">
+                            <i class="fas fa-weight me-2 text-success"></i>Weight Loss Plan
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action" onclick="quickCreateMuscleGainPlan()">
+                            <i class="fas fa-dumbbell me-2 text-primary"></i>Muscle Gain Plan
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card bg-success text-white mb-4">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h4>Trainer Dashboard</h4>
+                                        <p class="mb-0">Manage your classes, clients, and diet plans in one place.</p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="avatar-circle bg-light text-success d-inline-flex">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="mt-2">
+                                            <small>Member Since: Jan 2024</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-primary">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                                <h4 id="activeClients" class="text-primary">24</h4>
+                                <h6>Active Clients</h6>
+                                <p class="text-muted small">Managing nutrition plans</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-success">
+                            <div class="card-body">
+                                <i class="fas fa-utensils fa-2x text-success mb-2"></i>
+                                <h4 id="dietPlansCreated" class="text-success">45</h4>
+                                <h6>Diet Plans Created</h6>
+                                <p class="text-muted small">This month</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-warning">
+                            <div class="card-body">
+                                <i class="fas fa-weight fa-2x text-warning mb-2"></i>
+                                <h4 id="avgClientProgress" class="text-warning">3.2kg</h4>
+                                <h6>Avg Client Progress</h6>
+                                <p class="text-muted small">Weight loss/gain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Stats -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-info">
+                            <div class="card-body">
+                                <i class="fas fa-star fa-2x text-info mb-2"></i>
+                                <h4 id="clientSatisfaction" class="text-info">92%</h4>
+                                <h6>Client Satisfaction</h6>
+                                <p class="text-muted small">Based on feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-danger">
+                            <div class="card-body">
+                                <i class="fas fa-clipboard-list fa-2x text-danger mb-2"></i>
+                                <h4 id="pendingDietReviews" class="text-danger">3</h4>
+                                <h6>Pending Reviews</h6>
+                                <p class="text-muted small">Diet plans to review</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card stat-card text-center border-secondary">
+                            <div class="card-body">
+                                <i class="fas fa-calendar-alt fa-2x text-secondary mb-2"></i>
+                                <h4 id="monthlyMealPlans" class="text-secondary">18</h4>
+                                <h6>Monthly Meal Plans</h6>
+                                <p class="text-muted small">Created this month</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nutrition Plan Compliance Chart -->
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Nutrition Plan Compliance</h5>
+                                <div class="btn-group btn-group-sm" id="viewToggle">
+                                    <button class="btn btn-outline-primary active btn-view-toggle" data-period="weekly">Weekly</button>
+                                    <button class="btn btn-outline-primary btn-view-toggle" data-period="monthly">Monthly</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="nutritionChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Diet Plans Section -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Diet Plans</h5>
+                                <button class="btn btn-sm btn-outline-primary" onclick="loadRecentDietPlans()">
+                                    <i class="fas fa-sync-alt me-1"></i>Refresh
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentPlansContainer">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">Loading recent plans...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Schedule -->
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Today's Classes</h5>
+                                <a href="schedule-trainer.html" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <h6 class="mb-0">Morning Yoga</h6>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-clock me-1"></i>06:00 AM
+                                                    </small>
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-users me-1"></i>8/15
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <h6 class="mb-0">Strength Training</h6>
+                                                    <span class="badge bg-success">Active</span>
+                                                </div>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-clock me-1"></i>05:00 PM
+                                                    </small>
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-users me-1"></i>12/15
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Quick Stats</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-6 mb-3">
+                                        <div class="text-primary fw-bold">15</div>
+                                        <small class="text-muted">Classes This Week</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="text-success fw-bold">92%</div>
+                                        <small class="text-muted">Attendance Rate</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="text-warning fw-bold">₹25,000</div>
+                                        <small class="text-muted">Monthly Earnings</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="text-info fw-bold">4.8</div>
+                                        <small class="text-muted">Avg Rating</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // ===============================================
+        // Trainer Dashboard functionality (Diet & Nutrition Focus)
+        // ===============================================
+
+        let nutritionChart;
+        let currentPeriod = 'weekly';
+        let selectedTemplate = null;
+
+        // When the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = gymApp.getCurrentUser();
+            if (user) {
+                document.getElementById('userName').textContent = user.name;
+            } else {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+
+            // Load all dashboard data
+            loadDashboardStats();
+            initializeDietCharts();
+            setupEventListeners();
+            loadRecentDietPlans();
+        });
+
+        // ===============================================
+        // EVENT LISTENERS SETUP
+        // ===============================================
+        function setupEventListeners() {
+            // Weekly/Monthly toggle buttons
+            const toggleButtons = document.querySelectorAll('.btn-view-toggle');
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    toggleButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentPeriod = this.getAttribute('data-period');
+                    updateNutritionChart();
+                });
+            });
+
+            // Macronutrient percentage validation
+            const carbsInput = document.getElementById('carbsPercent');
+            const proteinInput = document.getElementById('proteinPercent');
+            const fatsInput = document.getElementById('fatsPercent');
+            
+            if (carbsInput && proteinInput && fatsInput) {
+                carbsInput.addEventListener('change', validateMacros);
+                proteinInput.addEventListener('change', validateMacros);
+                fatsInput.addEventListener('change', validateMacros);
+            }
+        }
+
+        // ===============================================
+        // MODAL FUNCTIONS - FIXED
+        // ===============================================
+        function openCreateDietPlanModal() {
+            const modalElement = document.getElementById('createDietPlanModal');
+            if (!modalElement) {
+                gymApp.showAlert('Error: Modal not found. Please refresh the page.', 'danger');
+                return;
+            }
+            
+            try {
+                const modal = new bootstrap.Modal(modalElement);
+                
+                // Reset form
+                const form = document.getElementById('dietPlanForm');
+                if (form) {
+                    form.reset();
+                }
+                
+                // Set default values
+                document.getElementById('targetCalories').value = '2000';
+                document.getElementById('proteinTarget').value = '120';
+                document.getElementById('duration').value = '4';
+                document.getElementById('carbsPercent').value = '40';
+                document.getElementById('proteinPercent').value = '30';
+                document.getElementById('fatsPercent').value = '30';
+                
+                modal.show();
+            } catch (error) {
+                gymApp.showAlert('Error opening diet plan form. Please try again.', 'danger');
+            }
+        }
+
+        function openAddNewPlanModal() {
+            const modalElement = document.getElementById('addNewPlanModal');
+            if (!modalElement) {
+                gymApp.showAlert('Error: Modal not found. Please refresh the page.', 'danger');
+                return;
+            }
+            
+            try {
+                const modal = new bootstrap.Modal(modalElement);
+                selectedTemplate = null;
+                modal.show();
+            } catch (error) {
+                gymApp.showAlert('Error opening template selector. Please try again.', 'danger');
+            }
+        }
+
+        function selectTemplate(templateType) {
+            selectedTemplate = templateType;
+            
+            // Close the template selection modal
+            const addNewModal = bootstrap.Modal.getInstance(document.getElementById('addNewPlanModal'));
+            if (addNewModal) {
+                addNewModal.hide();
+            }
+            
+            // Open the create diet plan modal with template data
+            setTimeout(() => {
+                openCreateDietPlanModal();
+                applyTemplate(selectedTemplate);
+            }, 300);
+        }
+
+        function applyTemplate(templateType) {
+            const templateData = {
+                'weight-loss': {
+                    name: 'Weight Loss Starter',
+                    type: 'weight-loss',
+                    description: 'A balanced calorie-deficit diet plan for gradual and sustainable weight loss.',
+                    calories: 1600,
+                    protein: 110,
+                    carbs: 35,
+                    proteinPct: 30,
+                    fatsPct: 25
+                },
+                'muscle-gain': {
+                    name: 'Muscle Building Pro',
+                    type: 'muscle-gain',
+                    description: 'High-protein diet plan to support muscle growth and recovery.',
+                    calories: 2800,
+                    protein: 180,
+                    carbs: 45,
+                    proteinPct: 35,
+                    fatsPct: 20
+                },
+                'keto': {
+                    name: 'Keto Fat Burner',
+                    type: 'keto',
+                    description: 'Low-carb, high-fat ketogenic diet for rapid fat loss.',
+                    calories: 1800,
+                    protein: 120,
+                    carbs: 10,
+                    proteinPct: 30,
+                    fatsPct: 60
+                },
+                'vegan': {
+                    name: 'Plant Power Vegan',
+                    type: 'vegan',
+                    description: 'Complete plant-based nutrition plan with all essential nutrients.',
+                    calories: 2000,
+                    protein: 90,
+                    carbs: 50,
+                    proteinPct: 25,
+                    fatsPct: 25
+                },
+                'athletic': {
+                    name: 'Elite Performance',
+                    type: 'athletic',
+                    description: 'High-energy diet optimized for athletic performance and endurance.',
+                    calories: 3200,
+                    protein: 160,
+                    carbs: 50,
+                    proteinPct: 25,
+                    fatsPct: 25
+                }
+            };
+            
+            const data = templateData[templateType];
+            if (!data) {
+                gymApp.showAlert('Template not found!', 'warning');
+                return;
+            }
+            
+            // Safely set values
+            const planName = document.getElementById('planName');
+            const planType = document.getElementById('planType');
+            const planDescription = document.getElementById('planDescription');
+            const targetCalories = document.getElementById('targetCalories');
+            const proteinTarget = document.getElementById('proteinTarget');
+            const carbsPercent = document.getElementById('carbsPercent');
+            const proteinPercent = document.getElementById('proteinPercent');
+            const fatsPercent = document.getElementById('fatsPercent');
+            const mealPlan = document.getElementById('mealPlan');
+            
+            if (planName) planName.value = data.name;
+            if (planType) planType.value = data.type;
+            if (planDescription) planDescription.value = data.description;
+            if (targetCalories) targetCalories.value = data.calories;
+            if (proteinTarget) proteinTarget.value = data.protein;
+            if (carbsPercent) carbsPercent.value = data.carbs;
+            if (proteinPercent) proteinPercent.value = data.proteinPct;
+            if (fatsPercent) fatsPercent.value = data.fatsPct;
+            if (mealPlan) mealPlan.value = getSampleMealPlan(templateType);
+            
+            gymApp.showAlert(`"${data.name}" template loaded successfully!`, 'success');
+        }
+
+        function getSampleMealPlan(templateType) {
+            const mealPlans = {
+                'weight-loss': `Breakfast: 2 eggs, 1 slice whole grain toast, 1/2 avocado
+        Lunch: Grilled chicken salad with mixed greens and vinaigrette
+        Dinner: Baked salmon with steamed broccoli and quinoa
+        Snacks: Greek yogurt, apple with almond butter`,
+                
+                'muscle-gain': `Breakfast: 3-egg omelette with cheese, 2 slices whole grain toast
+        Lunch: Chicken breast with brown rice and mixed vegetables
+        Dinner: Lean steak with sweet potato and asparagus
+        Snacks: Protein shake, mixed nuts, banana`,
+                
+                'keto': `Breakfast: 3 eggs cooked in butter with bacon
+        Lunch: Chicken Caesar salad (no croutons)
+        Dinner: Salmon with cauliflower mash and green beans
+        Snacks: Cheese slices, avocado, handful of almonds`,
+                
+                'vegan': `Breakfast: Oatmeal with berries, nuts, and plant-based milk
+        Lunch: Quinoa bowl with roasted vegetables and tahini dressing
+        Dinner: Lentil curry with brown rice
+        Snacks: Hummus with veggie sticks, mixed nuts, fruit`,
+                
+                'athletic': `Breakfast: 4-egg scramble with toast and fruit
+        Lunch: Turkey sandwich on whole grain with side salad
+        Dinner: Grilled fish with roasted potatoes and vegetables
+        Snacks: Protein bar, banana, Greek yogurt`
+            };
+            
+            return mealPlans[templateType] || 'Custom meal plan will be developed based on client needs.';
+        }
+
+        // ===============================================
+        // FORM VALIDATION - FIXED
+        // ===============================================
+        function validateMacros() {
+            const carbsInput = document.getElementById('carbsPercent');
+            const proteinInput = document.getElementById('proteinPercent');
+            const fatsInput = document.getElementById('fatsPercent');
+            const macroError = document.getElementById('macroError');
+            
+            if (!carbsInput || !proteinInput || !fatsInput) {
+                return false;
+            }
+            
+            const carbs = parseInt(carbsInput.value) || 0;
+            const protein = parseInt(proteinInput.value) || 0;
+            const fats = parseInt(fatsInput.value) || 0;
+            
+            const total = carbs + protein + fats;
+            
+            if (total !== 100) {
+                carbsInput.classList.add('is-invalid');
+                proteinInput.classList.add('is-invalid');
+                fatsInput.classList.add('is-invalid');
+                if (macroError) macroError.style.display = 'block';
+                return false;
+            } else {
+                carbsInput.classList.remove('is-invalid');
+                proteinInput.classList.remove('is-invalid');
+                fatsInput.classList.remove('is-invalid');
+                if (macroError) macroError.style.display = 'none';
+                return true;
+            }
+        }
+
+        // ===============================================
+        // SAVE DIET PLAN - FIXED
+        // ===============================================
+        function saveDietPlan() {
+            // Get form elements safely
+            const planName = document.getElementById('planName');
+            const planType = document.getElementById('planType');
+            const planDescription = document.getElementById('planDescription');
+            
+            if (!planName || !planType || !planDescription) {
+                gymApp.showAlert('Form elements not found. Please refresh the page.', 'danger');
+                return;
+            }
+            
+            // Validate required fields
+            if (!planName.value.trim() || !planType.value || !planDescription.value.trim()) {
+                gymApp.showAlert('Please fill in all required fields', 'danger');
+                return;
+            }
+            
+            // Validate macronutrients
+            if (!validateMacros()) {
+                gymApp.showAlert('Macronutrient percentages must total 100%', 'warning');
+                return;
+            }
+            
+            try {
+                // Get form data
+                const planData = {
+                    id: Date.now(),
+                    name: planName.value.trim(),
+                    type: planType.value,
+                    description: planDescription.value.trim(),
+                    calories: document.getElementById('targetCalories')?.value || '2000',
+                    protein: document.getElementById('proteinTarget')?.value || '120',
+                    carbsPercent: document.getElementById('carbsPercent')?.value || '40',
+                    proteinPercent: document.getElementById('proteinPercent')?.value || '30',
+                    fatsPercent: document.getElementById('fatsPercent')?.value || '30',
+                    duration: document.getElementById('duration')?.value || '4',
+                    mealPlan: document.getElementById('mealPlan')?.value || '',
+                    includeShoppingList: document.getElementById('includeShoppingList')?.checked || false,
+                    created: new Date().toISOString(),
+                    template: selectedTemplate || 'custom'
+                };
+                
+                // Save to localStorage
+                savePlanToStorage(planData);
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('createDietPlanModal'));
+                if (modal) {
+                    modal.hide();
+                }
+                
+                // Show success message
+                gymApp.showAlert(`"${planData.name}" diet plan created successfully!`, 'success');
+                
+                // Update dashboard stats
+                updateStatsAfterPlanCreation();
+                
+                // Reset selected template
+                selectedTemplate = null;
+                
+                // Reload recent plans
+                loadRecentDietPlans();
+                
+            } catch (error) {
+                gymApp.showAlert('Error saving diet plan. Please try again.', 'danger');
+            }
+        }
+
+        function savePlanToStorage(planData) {
+            try {
+                // Get existing plans or initialize empty array
+                const existingPlans = JSON.parse(localStorage.getItem('trainerDietPlans') || '[]');
+                
+                // Add new plan
+                existingPlans.push(planData);
+                
+                // Save back to localStorage
+                localStorage.setItem('trainerDietPlans', JSON.stringify(existingPlans));
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        function updateStatsAfterPlanCreation() {
+            try {
+                // Update the diet plans created count
+                const plansCountElement = document.getElementById('dietPlansCreated');
+                if (plansCountElement) {
+                    const currentCount = parseInt(plansCountElement.textContent) || 0;
+                    plansCountElement.textContent = currentCount + 1;
+                }
+                
+                // Update monthly meal plans count
+                const monthlyPlansElement = document.getElementById('monthlyMealPlans');
+                if (monthlyPlansElement) {
+                    const monthlyCount = parseInt(monthlyPlansElement.textContent) || 0;
+                    monthlyPlansElement.textContent = monthlyCount + 1;
+                }
+            } catch (error) {
+                console.error('Error updating stats:', error);
+            }
+        }
+
+        // ===============================================
+        // LOAD RECENT DIET PLANS - NEW FUNCTION
+        // ===============================================
+        function loadRecentDietPlans() {
+            try {
+                const recentPlansContainer = document.getElementById('recentPlansContainer');
+                if (!recentPlansContainer) return;
+                
+                const dietPlans = JSON.parse(localStorage.getItem('trainerDietPlans') || '[]');
+                const recentPlans = dietPlans.slice(-3).reverse(); // Get last 3 plans
+                
+                if (recentPlans.length === 0) {
+                    recentPlansContainer.innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+                            <h5>No Diet Plans Created</h5>
+                            <p class="text-muted">Create your first diet plan to get started.</p>
+                            <button class="btn btn-success mt-2" onclick="openCreateDietPlanModal()">
+                                <i class="fas fa-plus me-1"></i>Create First Plan
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '<div class="list-group">';
+                recentPlans.forEach(plan => {
+                    const typeBadge = getPlanTypeBadge(plan.type);
+                    html += `
+                        <div class="list-group-item recent-plan-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">${plan.name}</h6>
+                                    <p class="mb-1 small text-muted">${plan.description}</p>
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-fire me-1"></i>${plan.calories} cal
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="fas fa-dumbbell me-1"></i>${plan.protein}g protein
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="fas fa-clock me-1"></i>${plan.duration} weeks
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    ${typeBadge}
+                                    <br>
+                                    <small class="text-muted">${new Date(plan.created).toLocaleDateString()}</small>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                
+                recentPlansContainer.innerHTML = html;
+            } catch (error) {
+                recentPlansContainer.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Error loading recent plans. Please try again.
+                    </div>
+                `;
+            }
+        }
+
+        function getPlanTypeBadge(type) {
+            const typeConfig = {
+                'weight-loss': { class: 'bg-success', text: 'Weight Loss' },
+                'muscle-gain': { class: 'bg-primary', text: 'Muscle Gain' },
+                'keto': { class: 'bg-info', text: 'Keto' },
+                'vegan': { class: 'bg-success', text: 'Vegan' },
+                'athletic': { class: 'bg-warning', text: 'Athletic' },
+                'maintenance': { class: 'bg-secondary', text: 'Maintenance' }
+            };
+            
+            const config = typeConfig[type] || { class: 'bg-secondary', text: type };
+            return `<span class="badge ${config.class}">${config.text}</span>`;
+        }
+
+        // ===============================================
+        // DASHBOARD STATS - FIXED
+        // ===============================================
+        async function loadDashboardStats() {
+            try {
+                // Load stats from localStorage or use defaults
+                const savedStats = JSON.parse(localStorage.getItem('trainerStats'));
+                const dietPlans = JSON.parse(localStorage.getItem('trainerDietPlans') || '[]');
+                
+                const stats = savedStats || {
+                    activeClients: 24,
+                    dietPlansCreated: dietPlans.length,
+                    avgClientProgress: 3.2,
+                    clientSatisfaction: 92,
+                    pendingDietReviews: 3,
+                    monthlyMealPlans: dietPlans.filter(plan => {
+                        const planDate = new Date(plan.created);
+                        const now = new Date();
+                        return planDate.getMonth() === now.getMonth() && planDate.getFullYear() === now.getFullYear();
+                    }).length
+                };
+
+                // Update stats cards safely
+                updateStatElement('activeClients', stats.activeClients);
+                updateStatElement('dietPlansCreated', stats.dietPlansCreated);
+                updateStatElement('avgClientProgress', stats.avgClientProgress + ' kg');
+                updateStatElement('clientSatisfaction', stats.clientSatisfaction + '%');
+                updateStatElement('pendingDietReviews', stats.pendingDietReviews);
+                updateStatElement('monthlyMealPlans', stats.monthlyMealPlans);
+
+                // Save updated stats
+                localStorage.setItem('trainerStats', JSON.stringify(stats));
+
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+            }
+        }
+
+        function updateStatElement(elementId, value) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = value;
+            }
+        }
+
+        // ===============================================
+        // DIET & NUTRITION CHARTS - FIXED
+        // ===============================================
+        function initializeDietCharts() {
+            // Nutrition Plan Compliance Chart
+            const nutritionCtx = document.getElementById('nutritionChart');
+            if (nutritionCtx) {
+                // Destroy existing chart if it exists
+                if (nutritionChart) {
+                    nutritionChart.destroy();
+                }
+                
+                nutritionChart = new Chart(nutritionCtx, {
+                    type: 'bar',
+                    data: getNutritionChartData('weekly'),
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { 
+                                position: 'top',
+                                labels: {
+                                    usePointStyle: true,
+                                    padding: 15
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: context => `${context.dataset.label}: ${context.raw}g`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: { 
+                                    display: true, 
+                                    text: 'Grams (g)',
+                                    font: {
+                                        weight: 'bold'
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(0,0,0,0.05)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        animation: {
+                            duration: 1000
+                        }
+                    }
+                });
+            }
+        }
+
+        // ===============================================
+        // UPDATE CHART BASED ON PERIOD - FIXED
+        // ===============================================
+        function updateNutritionChart() {
+            if (!nutritionChart) {
+                initializeDietCharts();
+                return;
+            }
+            
+            const newData = getNutritionChartData(currentPeriod);
+            nutritionChart.data = newData;
+            nutritionChart.update();
+            
+            gymApp.showAlert(`Showing ${currentPeriod} nutrition data`, 'info', 2000);
+        }
+
+        function getNutritionChartData(period) {
+            if (period === 'weekly') {
+                return {
+                    labels: ['Carbs', 'Protein', 'Fats', 'Fiber', 'Sugar', 'Sodium'],
+                    datasets: [{
+                        label: 'Target (g)',
+                        data: [300, 150, 70, 35, 25, 2300],
+                        backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                        borderColor: '#0d6efd',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }, {
+                        label: 'Average Client Intake (g)',
+                        data: [320, 140, 65, 28, 35, 2500],
+                        backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                        borderColor: '#ffc107',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                };
+            } else {
+                return {
+                    labels: ['Carbs', 'Protein', 'Fats', 'Fiber', 'Sugar', 'Sodium'],
+                    datasets: [{
+                        label: 'Target (g)',
+                        data: [290, 155, 65, 38, 22, 2200],
+                        backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                        borderColor: '#0d6efd',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }, {
+                        label: 'Average Client Intake (g)',
+                        data: [310, 145, 70, 32, 30, 2450],
+                        backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                        borderColor: '#ffc107',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                };
+            }
+        }
+
+        // ===============================================
+        // QUICK ACTIONS - NEW FUNCTIONALITY
+        // ===============================================
+        function quickCreateWeightLossPlan() {
+            selectTemplate('weight-loss');
+        }
+
+        function quickCreateMuscleGainPlan() {
+            selectTemplate('muscle-gain');
+        }
+
+        // ===============================================
+        // GLOBAL FUNCTION EXPORTS - UPDATED
+        // ===============================================
+        window.openCreateDietPlanModal = openCreateDietPlanModal;
+        window.openAddNewPlanModal = openAddNewPlanModal;
+        window.selectTemplate = selectTemplate;
+        window.saveDietPlan = saveDietPlan;
+        window.validateMacros = validateMacros;
+        window.quickCreateWeightLossPlan = quickCreateWeightLossPlan;
+        window.quickCreateMuscleGainPlan = quickCreateMuscleGainPlan;
+        window.loadRecentDietPlans = loadRecentDietPlans;
+
+        console.log('Trainer dashboard JS loaded successfully');
+    </script>
+</body>
+</html>

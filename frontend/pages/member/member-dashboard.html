@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - FitPro Gym</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+    <style>
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .stat-card {
+            transition: transform 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .progress-thin {
+            height: 6px;
+        }
+        .btn-view-toggle.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .workout-card {
+            border-left: 4px solid #0d6efd;
+        }
+        .diet-card {
+            border-left: 4px solid #198754;
+        }
+        .progress-card {
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-dumbbell me-2"></i>
+                FitPro Gym - Member Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    Welcome, <span id="userName">Member</span>!
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="gymApp.logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Member Dashboard</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="member-dashboard.html" class="list-group-item list-group-item-action active">
+                            <i class="fas fa-home me-2"></i>Overview
+                        </a>
+                        <a href="my-enrollments.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-dumbbell me-2"></i>My Classes
+                        </a>
+                        <a href="my-payments.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-credit-card me-2"></i>Payments
+                        </a>
+                        <a href="schedule-member.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-calendar-alt me-2"></i>Schedule
+                        </a>
+                      
+                        <a href="../auth/login.html" class="list-group-item list-group-item-action text-danger" onclick="gymApp.logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card mt-4">
+                    <div class="card-header bg-success text-white">
+                        <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="schedule-member.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-search me-2 text-primary"></i>Find Classes
+                        </a>
+                      
+                        <a href="my-payments.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-credit-card me-2 text-warning"></i>Make Payment
+                        </a>
+                        
+                    </div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="card mt-4">
+                   
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card bg-primary text-white mb-4">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h4>Welcome to Your Fitness Journey!</h4>
+                                        <p class="mb-0">Track your progress, manage classes, and achieve your goals.</p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="avatar-circle bg-light text-primary d-inline-flex">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="mt-2">
+                                            <small>Member Since: Jan 2024</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+               
+
+              
+
+                <!-- Upcoming Classes & Recent Activity -->
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Upcoming Classes</h5>
+                                <a href="schedule-member.html" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div id="upcomingClassesList" class="list-group list-group-flush">
+                                    <!-- Upcoming classes will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/member-dashboard.js"></script>
+</body>
+</html>
